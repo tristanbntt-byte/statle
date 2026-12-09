@@ -37,7 +37,7 @@ export const dailyQuestions: DailyQuestion[] = [
     hint: "A little under 300,000 kilometres every second.",
     unit: "km/s", answer: 299792.458, decimals: 3,
     sourceLabel: "NIST — Speed of light",
-    sourceUrl: "https://www.nist.gov/si-redefinition/measurement-units",
+    sourceUrl: "https://physics.nist.gov/cgi-bin/cuu/Value?c",
     explanation: "The speed of light in vacuum is exactly 299,792,458 metres per second."
   },
   {
@@ -50,13 +50,13 @@ export const dailyQuestions: DailyQuestion[] = [
     explanation: "The Moon's mean radius is about 1,737.4 kilometres."
   },
   {
-    id: 5, category: "GEOGRAPHY", difficulty: "MEDIUM",
-    prompt: "How tall is Mount Everest above sea level?",
-    hint: "The official height is just under 8,850 metres.",
-    unit: "metres", answer: 8848.86, decimals: 2,
-    sourceLabel: "Government of Nepal — Everest height announcement",
-    sourceUrl: "https://mofa.gov.np/",
-    explanation: "Nepal and China announced a jointly agreed height of 8,848.86 metres."
+    id: 5, category: "SPACE", difficulty: "EASY",
+    prompt: "How many natural moons orbit Mars?",
+    hint: "The Red Planet has two small, irregularly shaped companions.",
+    unit: "moons", answer: 2,
+    sourceLabel: "NASA — Mars facts",
+    sourceUrl: "https://science.nasa.gov/mars/facts/",
+    explanation: "Mars has two moons: Phobos and Deimos."
   },
   {
     id: 6, category: "SPACE", difficulty: "HARD",
