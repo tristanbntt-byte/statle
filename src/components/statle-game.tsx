@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check, ChevronLeft, CircleHelp, Crown, Flame, Info, RotateCcw, Share2, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
 import { dailyQuestions } from "@/data/daily-questions";
 import { formatAnswer, scoreGuess } from "@/lib/scoring";
@@ -26,7 +26,7 @@ export default function StatleGame() {
   const isFinished = completed === dailyQuestions.length;
   const pct = attempt ? Math.max(0, Math.min(100, (attempt.score / 1000) * 100)) : 0;
 
-  function submitGuess(event: React.FormEvent<HTMLFormElement>) {
+  function submitGuess(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const guess = Number(value.replace(",", "."));
     if (!value.trim() || !Number.isFinite(guess) || guess < 0 || attempt) return;
