@@ -67,13 +67,23 @@ export default function StatleGame() {
   }
 
   async function shareResult() {
-    const text = `STATLE • ${totalScore.toLocaleString("en-US")} / 7,000
-${dailyQuestions.map((q, i) => attempts[q.id] ? `${i + 1}. ${"🟩".repeat(Math.max(1, Math.round(attempts[q.id].score / 200)))} ${attempts[q.id].score}/1000` : `${i + 1}. ⬜ Not played`).join("
-")}
-Play STATLE: ${window.location.origin}`;
+    const lines = dailyQuestions.map((q, i) =>
+      attempts[q.id]
+        ? `${i + 1}. ${"🟩".repeat(Math.max(1, Math.round(attempts[q.id].score / 200)))} ${attempts[q.id].score}/1000`
+        : `${i + 1}. ⬜ Not played`
+    );
+    const text = [
+      `STATLE • ${totalScore.toLocaleString("en-US")} / 7,000`,
+      ...lines,
+      `Play STATLE: ${window.location.origin}`,
+    ].join("\n");
     try {
       if (navigator.share) await navigator.share({ title: "My STATLE score", text });
-      else { await navigator.clipboard.writeText(text); setCopied(true); window.setTimeout(() => setCopied(false), 2200); }
+      else {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2200);
+      }
     } catch { /* User cancelled the native share sheet. */ }
   }
 
