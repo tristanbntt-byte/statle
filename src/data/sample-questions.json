@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "notice": "Illustrative schema only. No live questions or factual answers are supplied.",
+  "questions": [
+    {
+      "id": "example-not-for-publication",
+      "status": "draft",
+      "category": "science",
+      "difficulty": "medium",
+      "prompt": "EXAMPLE ONLY: Replace with a precisely scoped, sourced numerical question.",
+      "answer": null,
+      "unit": "items",
+      "acceptedInput": "integer",
+      "referencePeriod": null,
+      "scope": null,
+      "source": {
+        "title": null,
+        "url": null,
+        "publishedAt": null,
+        "retrievedAt": null,
+        "detail": null
+      },
+      "explanation": null,
+      "scoringVersion": "relative-error-v1"
+    }
+  ]
+}
