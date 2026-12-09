@@ -70,7 +70,7 @@ export default function StatleGame() {
   {showHow&&<section className="how-panel"><button className="close-how" onClick={()=>setShowHow(false)}>×</button><strong>HOW TO PLAY</strong><p>Seven surprising stats from all kinds of subjects. Estimate each answer in 20 seconds.</p><p>Every point sends your hiker higher. Reach 6,500 points to claim the summit. A perfect run is 7,000.</p></section>}
   {phase==="home"?<section className="home-hero">
    <div className="eyebrow"><span className="live-dot"/> THE DAILY NUMBER ADVENTURE</div><h1>CHOOSE YOUR<br/><span>EXPEDITION.</span></h1><p className="hero-copy">Every game is a new way to think in numbers.<br/>Pick a challenge and start climbing.</p>
-   <div className="mode-grid">{gameModes.map(mode=><button key={mode.name} className={"mode-card "+(mode.name==="Daily Statle"?"featured-mode":"")+(mode.access==="PRO"?" pro-mode":"")} onClick={()=>{if(mode.name==="Daily Statle")begin();else if(soundOn)sound("click");}}>
+   <div className="mode-grid">{gameModes.map(mode=><button key={mode.name} className={"mode-card "+(mode.name==="Daily Statle"?"featured-mode":"")+(mode.access==="PRO"?" pro-mode":"")} onClick={()=>{if(mode.name==="Daily Statle")begin();else {if(soundOn)sound("click");window.alert(mode.name+" is part of STATLE PRO and is coming soon. Daily Statle is free to play.");}}}>
     <div className="mode-card-top"><span className="mode-tag">{mode.tag}</span><span className={"access-tag "+(mode.access==="PRO"?"paid-tag":"free-tag")}>{mode.access==="PRO"?<><Crown size={11}/> PRO</>:"FREE"}</span></div>
     <h2>{mode.name}</h2><p>{mode.description}</p><div className="mode-card-bottom"><span>{mode.format}</span><ArrowRight size={16}/></div>
    </button>)}</div>
@@ -78,7 +78,7 @@ export default function StatleGame() {
    <div className="home-meta"><span><Timer size={13}/> DAILY CHALLENGE FREE FOREVER</span><span><Star size={13}/> PRO FROM €2.99 / MONTH</span></div>
   </section>:<>
    <section className="play-heading"><div className="eyebrow"><span className="live-dot"/> DAILY NUMBER ADVENTURE</div><h1>THE <span>CLIMB.</span></h1><div className="play-meta"><span>CHECKPOINT {String(Math.min(index+1,7)).padStart(2,"0")} / 07</span><strong>{total.toLocaleString("en-US")} <small>/ 7,000 PTS</small></strong></div></section>
-   <section className="game-wrap"><MountainWorld score={total} animated={phase==="climbing"}><div className="climb-overlay" style={{"--climb-progress":Math.min(1,total/7000)} as CSSProperties}><div className="expedition-progress">{dailyQuestions.map((q,i)=><span key={q.id} className={i<completed?"cleared":i===index?"current":""}/>)}</div>
+   <section className="game-wrap"><MountainWorld score={total} animated={phase==="climbing"}><div className="climb-overlay" style={{"--climb-progress":Math.min(1,total/7000),"--player-side":total/7000>.52?1:0} as CSSProperties & {"--climb-progress":number;"--player-side":number}}><div className="expedition-progress">{dailyQuestions.map((q,i)=><span key={q.id} className={i<completed?"cleared":i===index?"current":""}/>)}</div>
     {phase==="question"&&<section className="question-card overlay-question" key={question.id}>
      <div className="question-topline"><span>CHECKPOINT {String(index+1).padStart(2,"0")} <b>/ 07</b></span><span className={"difficulty "+question.difficulty.toLowerCase()}>{question.difficulty}</span></div>
      <div className="category-row"><span className="category-icon"><BarChart3 size={15}/></span><span>{question.category}</span><span className="niche-tag">NICHE DATA</span></div>
