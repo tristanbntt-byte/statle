@@ -27,8 +27,8 @@ export const dailyQuestions: DailyQuestion[] = [
     prompt: "How many bones are typically found in an adult human body?",
     hint: "The number is a little over 200.",
     unit: "bones", answer: 206,
-    sourceLabel: "Cleveland Clinic — How many bones are in the human body?",
-    sourceUrl: "https://my.clevelandclinic.org/health/articles/25176-how-many-bones-in-the-human-body",
+    sourceLabel: "Cleveland Clinic — Axial skeleton",
+    sourceUrl: "https://my.clevelandclinic.org/health/body/22344-axial-skeleton",
     explanation: "Most adults have 206 bones, although natural variation exists."
   },
   {
