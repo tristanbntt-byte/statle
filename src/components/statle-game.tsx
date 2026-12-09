@@ -7,7 +7,25 @@ import { formatAnswer, scoreGuess } from "@/lib/scoring";
 
 type Attempt = { guess: number; score: number };
 
-function playArcadeTone(frequency = 620) {\n  try {\n    const AudioContextClass = window.AudioContext;\n    const context = new AudioContextClass();\n    const oscillator = context.createOscillator();\n    const gain = context.createGain();\n    oscillator.type = "square";\n    oscillator.frequency.value = frequency;\n    gain.gain.setValueAtTime(0.035, context.currentTime);\n    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.11);\n    oscillator.connect(gain);\n    gain.connect(context.destination);\n    oscillator.start();\n    oscillator.stop(context.currentTime + 0.11);\n    oscillator.onended = () => void context.close();\n  } catch { /* Audio is an optional enhancement; gameplay remains silent if unavailable. */ }\n}\n\nfunction todayLabel() {
+function playArcadeTone(frequency = 620) {
+  try {
+    const AudioContextClass = window.AudioContext;
+    const context = new AudioContextClass();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = "square";
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.035, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.11);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.11);
+    oscillator.onended = () => void context.close();
+  } catch { /* Audio is an optional enhancement; gameplay remains silent if unavailable. */ }
+}
+
+function todayLabel() {
   return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 }
 
@@ -49,7 +67,10 @@ export default function StatleGame() {
   }
 
   async function shareResult() {
-    const text = `STATLE • ${totalScore.toLocaleString("en-US")} / 7,000\n${dailyQuestions.map((q, i) => attempts[q.id] ? `${i + 1}. ${"🟩".repeat(Math.max(1, Math.round(attempts[q.id].score / 200)))} ${attempts[q.id].score}/1000` : `${i + 1}. ⬜ Not played`).join("\n")}\nPlay STATLE: ${window.location.origin}`;
+    const text = `STATLE • ${totalScore.toLocaleString("en-US")} / 7,000
+${dailyQuestions.map((q, i) => attempts[q.id] ? `${i + 1}. ${"🟩".repeat(Math.max(1, Math.round(attempts[q.id].score / 200)))} ${attempts[q.id].score}/1000` : `${i + 1}. ⬜ Not played`).join("
+")}
+Play STATLE: ${window.location.origin}`;
     try {
       if (navigator.share) await navigator.share({ title: "My STATLE score", text });
       else { await navigator.clipboard.writeText(text); setCopied(true); window.setTimeout(() => setCopied(false), 2200); }
