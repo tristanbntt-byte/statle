@@ -1,13 +1,13 @@
 # Roadmap
 
 ## Phase 1 — playable MVP
-- [ ] Next.js + TypeScript + Tailwind app shell
-- [ ] Responsive landing page and retro arcade design system
-- [ ] Daily seven-question flow
-- [ ] Numeric input, unit handling and scoring engine
-- [ ] Answer reveal animation with reduced-motion fallback
-- [ ] Source, explanation and answer transparency
-- [ ] Seven-question results and spoiler-free share card
+- [x] Next.js + TypeScript app shell
+- [x] Responsive landing page and retro arcade design system
+- [x] Daily seven-question flow (currently a static demo set)
+- [x] Numeric input and initial scoring engine (unit conversion still pending)
+- [x] Answer reveal panel and reduced-motion fallback
+- [x] Source, explanation and answer transparency
+- [x] Seven-question results and share action
 - [ ] Tests for scoring and question validation
 
 ## Phase 2 — accounts and competition
