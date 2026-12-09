@@ -17,7 +17,7 @@ export const dailyQuestions: DailyQuestion[] = [
     id: 1, category: "PLANETARY PHYSICS", difficulty: "HARD",
     prompt: "How many Earth days does Venus take to rotate once on its axis?",
     hint: "Venus rotates backwards, and one rotation takes longer than its year.",
-    unit: "Earth days", answer: 243.025, decimals: 3,
+    unit: "Earth days", answer: 243.0187, decimals: 4,
     sourceLabel: "NASA — Venus fact sheet",
     sourceUrl: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
     explanation: "Venus has an exceptionally slow retrograde rotation. Its sidereal rotation period is about 243 Earth days."
