@@ -71,7 +71,7 @@ Do not ship placeholder sample values as factual daily answers.
 
 ## Status
 
-**Foundation / planning scaffold.** The repository contains specifications and asset placeholders, not a finished playable website. See [docs/ROADMAP.md](docs/ROADMAP.md) for milestones.
+**Playable front-end MVP committed.** The daily game flow, seven-question demo set, client-side scoring, answer reveals, source links and results screen are implemented. Accounts, persistent scores, editorial question delivery, real daily rotation, audio playback, payments and leaderboards are not connected yet. See [docs/ROADMAP.md](docs/ROADMAP.md) for milestones.
 
 ## License
 
