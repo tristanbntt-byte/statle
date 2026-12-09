@@ -28,7 +28,7 @@ export const dailyQuestions: DailyQuestion[] = [
     hint: "The number is a little over 200.",
     unit: "bones", answer: 206,
     sourceLabel: "Cleveland Clinic — How many bones are in the human body?",
-    sourceUrl: "https://my.clevelandclinic.org/health/articles/25132-how-many-bones-in-the-human-body",
+    sourceUrl: "https://my.clevelandclinic.org/health/articles/25176-how-many-bones-in-the-human-body",
     explanation: "Most adults have 206 bones, although natural variation exists."
   },
   {
