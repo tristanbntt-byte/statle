@@ -105,7 +105,7 @@ a{color:inherit;text-decoration:none}
  .mountain-world{height:760px}
  .climb-overlay .question-card,.climb-overlay .climb-celebration{width:calc(100% - 26px);left:13px;top:auto;bottom:52px;max-height:58%;padding:17px 15px 13px}
  .climb-overlay .question-card h2{font-size:22px}
- .climb-overlay .climb-celebration{bottom:80px;max-height:42%}
+ .climb-overlay .climb-celebration{top:43%!important;bottom:auto;max-height:42%}
  .climb-overlay .finish-card{width:calc(100% - 24px);left:12px;top:50%;transform:translateY(-50%);padding:24px 14px}
  .climb-overlay .expedition-progress{left:12px;right:12px;top:12px}
  .mountain-world:has(.climb-overlay) .world-altitude{top:43px;right:9px}
