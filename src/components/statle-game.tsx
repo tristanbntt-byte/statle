@@ -7,7 +7,7 @@ import { formatAnswer, scoreGuess } from "@/lib/scoring";
 
 type Attempt = { guess: number; score: number };
 
-function todayLabel() {
+function playArcadeTone(frequency = 620) {\n  try {\n    const AudioContextClass = window.AudioContext;\n    const context = new AudioContextClass();\n    const oscillator = context.createOscillator();\n    const gain = context.createGain();\n    oscillator.type = "square";\n    oscillator.frequency.value = frequency;\n    gain.gain.setValueAtTime(0.035, context.currentTime);\n    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.11);\n    oscillator.connect(gain);\n    gain.connect(context.destination);\n    oscillator.start();\n    oscillator.stop(context.currentTime + 0.11);\n    oscillator.onended = () => void context.close();\n  } catch { /* Audio is an optional enhancement; gameplay remains silent if unavailable. */ }\n}\n\nfunction todayLabel() {
   return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 }
 
